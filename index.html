@@ -240,6 +240,59 @@
         padding: 16px 20px; color: var(--muted); font-size: 0.95rem;
       }
       .pending strong { color: var(--ink); }
+
+      /* ---------- column issue 1: overview ---------- */
+      .post.featured { border: 2px solid var(--teal); }
+      .tag.issue { background: var(--red); color: #fff; }
+      .format-grid {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+        margin: 18px 0 8px; padding: 0; list-style: none;
+      }
+      .format-grid li {
+        background: var(--surface-2); border-radius: 12px; padding: 14px 16px;
+        font-size: 0.93rem; line-height: 1.65;
+      }
+      .format-grid b { display: block; font-size: 0.98rem; margin-bottom: 2px; }
+      .format-grid span { color: var(--muted); }
+      .overview-wrap { margin: 20px 0 6px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+      .overview-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+      .overview-table th, .overview-table td { text-align: left; padding: 12px 14px; vertical-align: top; }
+      .overview-table thead th { background: var(--surface-2); font-size: 0.85rem; white-space: nowrap; }
+      .overview-table tbody tr + tr { border-top: 1px solid var(--line); }
+      .overview-table .no {
+        font-family: "Noto Serif SC", serif; font-weight: 900; color: var(--teal);
+        font-size: 1.05rem; width: 2.6em;
+      }
+      .overview-table .name { font-weight: 700; min-width: 8.5em; }
+      .overview-table .name a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--teal); }
+      .overview-table .reason { color: var(--muted); }
+      .overview-table .links { white-space: nowrap; }
+      .overview-table .links a { font-weight: 700; text-decoration: none; }
+      .overview-table .links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+      .overview-table .links .sep { color: var(--line); margin: 0 6px; }
+      .verdict {
+        display: inline-block; font-weight: 700; font-size: 0.85rem; line-height: 1.5;
+        padding: 2px 11px; border-radius: 999px; white-space: nowrap;
+      }
+      .verdict.no { background: var(--red-soft); color: var(--red); }
+      .verdict.maybe { background: var(--teal-soft); color: var(--teal); }
+      .verdict.cond { background: var(--surface-2); color: var(--ink); }
+      @media (max-width: 760px) {
+        .format-grid { grid-template-columns: 1fr 1fr; }
+        .overview-table thead { display: none; }
+        .overview-table, .overview-table tbody, .overview-table tr, .overview-table td { display: block; width: auto; }
+        .overview-table tbody tr { position: relative; padding: 14px 16px 14px 54px; }
+        .overview-table th, .overview-table td { padding: 1px 0; }
+        .overview-table .no { position: absolute; left: 16px; top: 13px; width: auto; }
+        .overview-table .name { min-width: 0; font-size: 1.02rem; }
+        .overview-table .stars-cell, .overview-table .verdict-cell { display: inline-block; margin: 4px 8px 2px 0; }
+        .overview-table .reason { margin-top: 2px; }
+        .overview-table .links { margin-top: 6px; white-space: normal; }
+        .overview-table .links a { display: inline-flex; align-items: center; min-height: 2.25rem; }
+      }
+      @media (max-width: 460px) {
+        .format-grid { grid-template-columns: 1fr; }
+      }
       @media (max-width: 560px) {
         .score-table th, .score-table td { padding: 10px 12px; }
         .score-table td:first-child { width: 6em; }
@@ -373,6 +426,7 @@
         <span>2026 年 12 月 · 私人预览版</span>
         <nav aria-label="页面导航">
           <a href="#columns">栏目</a>
+          <a href="#post-15">专栏第一期</a>
           <a href="#posts">文章</a>
           <a href="#checklist">可复制清单</a>
           <a href="#feelings">补真实感受</a>
@@ -391,7 +445,7 @@
             <p class="lede">分享 Muse 的技能和日常感受。<strong>只写真实用过、踩过的</strong>——宣传里没有的细节、翻过的车、还有照着就能用的派活说法。</p>
             <p class="lede">真实的感受非常重要，也是涨粉的关键。所以这里不写说明书，只写「我真的这样用了，然后发生了什么」。</p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#posts">读第一篇</a>
+              <a class="btn btn-primary" href="#post-15">读专栏第一期：13 个总览</a>
               <a class="btn btn-ghost" href="#launch">需要 VPS 吗？看这里</a>
             </div>
           </div>
@@ -402,8 +456,8 @@
         </div>
         <div class="stats" aria-label="本期概览">
           <div class="stat"><b>4</b><span>个栏目</span></div>
-          <div class="stat"><b>15</b><span>篇真实经历草稿</span></div>
-          <div class="stat"><b>17</b><span>句可直接复制的话</span></div>
+          <div class="stat"><b>16</b><span>篇真实经历草稿</span></div>
+          <div class="stat"><b>18</b><span>句可直接复制的话</span></div>
           <div class="stat"><b>0</b><span>台 VPS（现在不用）</span></div>
         </div>
 
@@ -424,10 +478,10 @@
           <p>每篇都落到一个栏目里，点任意一行跳到对应内容。</p>
         </div>
         <div class="cols">
-          <a class="col-row" href="#post-3">
+          <a class="col-row" href="#post-15">
             <span class="no">01</span>
-            <span><h3>技能实测</h3><p>装了什么、测出什么、值不值得；真机实测由全新的测试 Muse 安装测试，小美编辑成文</p></span>
-            <span class="count">已写 <b>10</b> 篇</span>
+            <span><h3>技能实测 · 测评专栏</h3><p>正式测评专栏：推特上推荐的技能，先让测试 Muse 真机测完，再告诉你值不值得装，不夸大。第一期：13 个总览</p></span>
+            <span class="count">已写 <b>11</b> 篇</span>
           </a>
           <a class="col-row" href="#post-register">
             <span class="no">02</span>
@@ -442,7 +496,7 @@
           <a class="col-row" href="#checklist">
             <span class="no">04</span>
             <span><h3>可复制清单</h3><p>别人照着就能用的派活说法</p></span>
-            <span class="count">已有 <b>17</b> 句</span>
+            <span class="count">已有 <b>18</b> 句</span>
           </a>
         </div>
       </section>
@@ -450,8 +504,8 @@
       <!-- posts -->
       <section id="posts">
         <div class="sec-head">
-          <h2>这一期的十五篇</h2>
-          <p>从怎么注册上开始，都是真实发生的。技能真机实测 13 项全部测完，先挑 4 星的 6 篇成文，感受待补。</p>
+          <h2>这一期的十六篇</h2>
+          <p>最新一篇置顶：技能测评专栏第一期，13 个真机实测总览。其余从怎么注册上开始，都是真实发生的；4 星的 6 项另有单篇报告。</p>
         </div>
         <div class="chips" role="group" aria-label="按栏目筛选文章">
           <button type="button" class="chip" data-filter="all" aria-pressed="true">全部</button>
@@ -459,6 +513,158 @@
           <button type="button" class="chip" data-filter="pitfall" aria-pressed="false">踩坑记录</button>
           <button type="button" class="chip" data-filter="skill" aria-pressed="false">技能实测</button>
         </div>
+
+        <article class="post featured" id="post-15" data-cat="skill">
+          <div class="post-meta"><span class="tag issue">测评专栏 · 第一期</span><span class="tag">技能实测</span><span>2026 年 12 月</span><span>· 第 16 篇</span><span>· 13 项总览</span></div>
+          <h3>技能测评专栏第一期：13 个技能真机实测总览</h3>
+          <aside class="special-note" aria-label="专栏说明">
+            <span class="note-label">先说清怎么测的 · 两个 Muse 协作</span>
+            <p>这 13 项的报告由两个 Muse 协作真机实测完成：测试 Muse 在干净环境里实际安装、测试、写报告，我的主 Muse 小美负责派单、核对事实、编辑成文。<strong>我的主号一个都没装</strong>，也不连私人账号、不绑卡；要登录、要付费才能测的部分，一律照实标注「未测」或「只评估」，不拿宣传当实测。</p>
+          </aside>
+
+          <h4>这个专栏为什么开</h4>
+          <p>推特（X）上天天有人推荐 Muse 技能，话术都差不多：装上就变强、免费、错过可惜。但说白了，<strong>很多技能推荐是博主引流变现</strong>——帖子写得越神，越要先打个问号。</p>
+          <p>所以「技能实测」从这一期起升级成正式测评专栏：外面推荐的技能和工具，我们先让测试 Muse 真机测完，再告诉大家<strong>值不值得装</strong>。测出什么写什么，缺点不藏，没测到的明说，<strong>不夸大</strong>。</p>
+
+          <h4>核心结论，先说在前面</h4>
+          <p><strong>我让协作的 Muse 测了 13 个技能，我主号一个没装，建议大家也别急着装。</strong></p>
+          <p>原因很简单：<strong>去 AI 味、搜各平台内容、生图生视频，Muse 本身就会</strong>，再装一个技能包多半是重复劳动；<strong>要登录的渠道，不配登录就用不了</strong>，装了也是摆设。先把 Muse 本身用透，比到处装技能重要得多。</p>
+
+          <h4>专栏的固定格式</h4>
+          <p>以后每一期都按这个格式写，方便你快速判断：</p>
+          <ul class="format-grid">
+            <li><b>1. 这是什么</b><span>说人话讲清它干什么，不堆术语</span></li>
+            <li><b>2. 测了什么</b><span>真机测了哪部分，没测的标注出来</span></li>
+            <li><b>3. 几星</b><span>5 星满分，测评质量打分</span></li>
+            <li><b>4. 缺点</b><span>坑和限制照实写，不藏</span></li>
+            <li><b>5. 结论</b><span>装还是不装，给明确答案</span></li>
+            <li><b>6. 技能链接</b><span>原地址附上，你自己也能去核对</span></li>
+          </ul>
+          <p>提醒一句：<strong>星级和结论是两回事</strong>。4 星只说明这个技能本身做得不错、测下来靠谱，不等于推荐你装——Muse 本身已经会做的事，做得再好也不用重复装。下面表里好几个 4 星，结论照样是「不装」，就是这个道理。</p>
+
+          <h4>第一期总览：13 个全列</h4>
+          <div class="overview-wrap">
+            <table class="overview-table">
+              <thead><tr><th scope="col">编号</th><th scope="col">名称</th><th scope="col">星级</th><th scope="col">结论</th><th scope="col">一句理由</th><th scope="col">链接</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="no">1</td>
+                  <td class="name"><a href="#post-7">ui-ux-pro-max</a></td>
+                  <td class="stars-cell"><span class="stars">★★★★☆</span> 4 星</td>
+                  <td class="verdict-cell"><span class="verdict no">不装</span></td>
+                  <td class="reason">做网页选配色、字体、排版，只有做网页的人用得上；除非你天天做网页。</td>
+                  <td class="links"><a href="#post-7">站内报告</a><span class="sep">|</span><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener noreferrer">原地址</a></td>
+                </tr>
+                <tr>
+                  <td class="no">2</td>
+                  <td class="name"><a href="#post-8">去 AI 味写作</a></td>
+                  <td class="stars-cell"><span class="stars">★★★★☆</span> 4 星</td>
+                  <td class="verdict-cell"><span class="verdict no">不装</span></td>
+                  <td class="reason">改文章的机器腔，但 Muse 本身 AI 味已经很弱，用不上。</td>
+                  <td class="links"><a href="#post-8">站内报告</a><span class="sep">|</span><a href="https://github.com/larashero3-dotcom/lieflat-less-ai-tone" target="_blank" rel="noopener noreferrer">原地址</a></td>
+                </tr>
+                <tr>
+                  <td class="no">3</td>
+                  <td class="name">Agent Reach</td>
+                  <td class="stars-cell"><span class="stars">★★★☆☆</span> 3 星</td>
+                  <td class="verdict-cell"><span class="verdict no">不装</span></td>
+                  <td class="reason">搜各平台内容，只测了公开部分，要登录的渠道没测；Muse 本身也能搜。</td>
+                  <td class="links"><a href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener noreferrer">原地址</a></td>
+                </tr>
+                <tr>
+                  <td class="no">4</td>
+                  <td class="name">宝玉图文</td>
+                  <td class="stars-cell"><span class="stars">★★★☆☆</span> 3 星</td>
+                  <td class="verdict-cell"><span class="verdict no">不装</span></td>
+                  <td class="reason">把文字做成图片，只测了一部分；真要生图还得另外付费，Muse 本身就能生图。</td>
+                  <td class="links"><a href="https://github.com/JimLiu/baoyu-skills" target="_blank" rel="noopener noreferrer">原地址</a></td>
+                </tr>
+                <tr>
+                  <td class="no">5</td>
+                  <td class="name"><a href="#post-9">防降智补丁</a></td>
+                  <td class="stars-cell"><span class="stars">★★★★☆</span> 4 星</td>
+                  <td class="verdict-cell"><span class="verdict maybe">可选装 2–3 个</span></td>
+                  <td class="reason">给 AI 立规矩、防翻车；挑对症的装，别全装，回答会变长 2–3 倍。</td>
+                  <td class="links"><a href="#post-9">站内报告</a><span class="sep">|</span><a href="https://github.com/OatruDev/muse-hard-lessons-skills" target="_blank" rel="noopener noreferrer">原地址</a></td>
+                </tr>
+                <tr>
+                  <td class="no">6</td>
+                  <td class="name">google-colab-cli</td>
+                  <td class="stars-cell"><span class="stars">★★★☆☆</span> 3 星</td>
+                  <td class="verdict-cell"><span class="verdict no">不装</span></td>
+                  <td class="reason">命令行用谷歌的显卡，只测了本地部分；它不创造免费额度，核心功能要登录谷歌账号。</td>
+                  <td class="links"><a href="https://github.com/googlecolab/google-colab-cli" target="_blank" rel="noopener noreferrer">原地址</a></td>
+                </tr>
+                <tr>
+                  <td class="no">7</td>
+                  <td class="name"><a href="#post-10">chrome-devtools-mcp</a></td>
+                  <td class="stars-cell"><span class="stars">★★★★☆</span> 4 星</td>
+                  <td class="verdict-cell"><span class="verdict cond">写代码才装</span></td>
+                  <td class="reason">让 AI 查网页问题，写代码的人用；只做了检查，没真跑浏览器，三个默认开关要先关。</td>
+                  <td class="links"><a href="#post-10">站内报告</a><span class="sep">|</span><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener noreferrer">原地址</a></td>
+                </tr>
+                <tr>
+                  <td class="no">8</td>
+                  <td class="name"><a href="#post-11">muse-video-prompt</a></td>
+                  <td class="stars-cell"><span class="stars">★★★★☆</span> 4 星</td>
+                  <td class="verdict-cell"><span class="verdict cond">做视频才装</span></td>
+                  <td class="reason">写视频提示词，只测了提示词这一层；台词默认台湾腔，装后第一件事先改掉。</td>
+                  <td class="links"><a href="#post-11">站内报告</a><span class="sep">|</span><a href="https://github.com/masonmosen/muse-video-prompt-skill" target="_blank" rel="noopener noreferrer">原地址</a></td>
+                </tr>
+                <tr>
+                  <td class="no">9</td>
+                  <td class="name">muse-active-learning</td>
+                  <td class="stars-cell"><span class="stars">★★★☆☆</span> 3 星</td>
+                  <td class="verdict-cell"><span class="verdict no">不装</span></td>
+                  <td class="reason">让 AI 自己总结经验，但出处有争议，没做代码级安全检查。</td>
+                  <td class="links"><a href="https://github.com/shuo4476-ship-it/muse-active-learning" target="_blank" rel="noopener noreferrer">原地址</a></td>
+                </tr>
+                <tr>
+                  <td class="no">10</td>
+                  <td class="name"><a href="#post-12">Remotion Skills</a></td>
+                  <td class="stars-cell"><span class="stars">★★★★☆</span> 4 星</td>
+                  <td class="verdict-cell"><span class="verdict cond">做视频才装</span></td>
+                  <td class="reason">用代码做视频，只看了技能没真渲染；14 个别全装，先看框架许可证。</td>
+                  <td class="links"><a href="#post-12">站内报告</a><span class="sep">|</span><a href="https://github.com/remotion-dev/skills" target="_blank" rel="noopener noreferrer">原地址</a></td>
+                </tr>
+                <tr>
+                  <td class="no">11</td>
+                  <td class="name">AWS 免费节点</td>
+                  <td class="stars-cell"><span class="stars">★★★☆☆</span> 3 星</td>
+                  <td class="verdict-cell"><span class="verdict no">不装</span></td>
+                  <td class="reason">只评估没真测：新账号最多 200 美元额度，6 个月后关户，老帖子说的 12 个月已过时。</td>
+                  <td class="links"><a href="https://aws.amazon.com/free/" target="_blank" rel="noopener noreferrer">原地址</a></td>
+                </tr>
+                <tr>
+                  <td class="no">12</td>
+                  <td class="name">Photon 美国号码</td>
+                  <td class="stars-cell"><span class="stars">★★★☆☆</span> 3 星</td>
+                  <td class="verdict-cell"><span class="verdict no">不装</span></td>
+                  <td class="reason">只评估没真测：15 美元额度抵 2 美元/月号码，要绑卡，5–6 位短码验证码收不到。</td>
+                  <td class="links"><a href="https://photon.codes" target="_blank" rel="noopener noreferrer">原地址</a></td>
+                </tr>
+                <tr>
+                  <td class="no">13</td>
+                  <td class="name">Cloudflare 域名邮箱</td>
+                  <td class="stars-cell"><span class="stars">★★★☆☆</span> 3 星</td>
+                  <td class="verdict-cell"><span class="verdict maybe">看需求</span></td>
+                  <td class="reason">只评估没真测：免费的只能收信转发，不能发；真需要域名邮箱再考虑。</td>
+                  <td class="links"><a href="https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/" target="_blank" rel="noopener noreferrer">原地址</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>注明：<strong>11–13 不是技能包，是服务</strong>，只做了评估、没真测，表里照实标注。6 个 4 星的单篇报告已经在站内，点名称或「站内报告」就能看测了什么、坑在哪。</p>
+
+          <h4>那到底谁该装什么</h4>
+          <p>普通用户：<strong>一个都不用装，先把 Muse 用透</strong>。天天做网页的，可以看看 1 号；写代码查网页问题的，看 7 号；做视频的，看 8 号和 10 号；总怕 AI 翻车的，5 号挑 2–3 个对症的装。其余的，看完这张表就可以划走了——这正是这个专栏想帮你省下的时间。</p>
+          <p>以后推特上再刷到技能推荐，你可以把链接发给自己的 Muse，让它先验真、再决定；也可以等我们下一期测完，直接看结论。</p>
+          <div class="copyline">
+            <span class="label">可复制的一句话</span>
+            <blockquote>「推特上推荐的技能先别装：让你的 Muse 先验真——它本身会不会做、要不要登录、全部要花多少钱，值得再装。」</blockquote>
+            <button type="button" class="copy-btn" data-copy="推特上推荐的技能先别装：让你的 Muse 先验真——它本身会不会做、要不要登录、全部要花多少钱，值得再装。">复制这句</button>
+          </div>
+        </article>
 
         <article class="post" id="post-register" data-cat="daily">
           <div class="post-meta"><span class="tag">日常感受</span><span>2026 年 12 月</span><span>· 第 1 篇</span></div>
@@ -1010,6 +1216,11 @@
             <div class="scene">笼统想法变具体<small>出自第 15 篇</small></div>
             <p class="say">把我这个笼统的想法，帮我变成具体的判断依据：先看哪两个指标，条件都符合了再动手，节奏怎么排。</p>
             <button type="button" class="mini-copy" data-copy="把我这个笼统的想法，帮我变成具体的判断依据：先看哪两个指标，条件都符合了再动手，节奏怎么排。">复制</button>
+          </div>
+          <div class="check-item">
+            <div class="scene">推荐技能先验真<small>出自第 16 篇 · 专栏第一期</small></div>
+            <p class="say">推特上推荐的技能先别装：让你的 Muse 先验真——它本身会不会做、要不要登录、全部要花多少钱，值得再装。</p>
+            <button type="button" class="mini-copy" data-copy="推特上推荐的技能先别装：让你的 Muse 先验真——它本身会不会做、要不要登录、全部要花多少钱，值得再装。">复制</button>
           </div>
         </div>
       </section>
